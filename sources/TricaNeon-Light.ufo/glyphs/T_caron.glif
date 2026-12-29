@@ -4,7 +4,7 @@
   <unicode hex="0164"/>
   <outline>
     <component base="T"/>
-    <component base="uni030C" xOffset="736" yOffset="700"/>
+    <component base="caroncomb.case" xOffset="736" yOffset="700"/>
   </outline>
   <lib>
     <dict>

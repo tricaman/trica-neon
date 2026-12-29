@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tildecomb.case" format="2">
+  <anchor x="-367" y="0" name="_top"/>
+  <anchor x="-367" y="223" name="top"/>
+  <outline>
+    <contour>
+      <point x="-570" y="92" type="line"/>
+      <point x="-465" y="92" type="line"/>
+      <point x="-465" y="118" type="line"/>
+      <point x="-465" y="118"/>
+      <point x="-465" y="118"/>
+      <point x="-465" y="118" type="curve"/>
+      <point x="-367" y="118" type="line"/>
+      <point x="-367" y="170"/>
+      <point x="-367" y="170"/>
+      <point x="-420" y="170" type="curve"/>
+      <point x="-420" y="131" type="line"/>
+      <point x="-420" y="80"/>
+      <point x="-379" y="39"/>
+      <point x="-328" y="39" type="curve"/>
+      <point x="-262" y="39" type="line"/>
+      <point x="-209" y="39"/>
+      <point x="-165" y="83"/>
+      <point x="-165" y="137" type="curve"/>
+      <point x="-165" y="170" type="line"/>
+      <point x="-270" y="170" type="line"/>
+      <point x="-270" y="144" type="line"/>
+      <point x="-270" y="144"/>
+      <point x="-270" y="144"/>
+      <point x="-270" y="144" type="curve"/>
+      <point x="-367" y="144" type="line"/>
+      <point x="-367" y="92"/>
+      <point x="-367" y="92"/>
+      <point x="-315" y="92" type="curve"/>
+      <point x="-315" y="131" type="line"/>
+      <point x="-315" y="182"/>
+      <point x="-356" y="223"/>
+      <point x="-407" y="223" type="curve"/>
+      <point x="-472" y="223" type="line"/>
+      <point x="-526" y="223"/>
+      <point x="-570" y="179"/>
+      <point x="-570" y="125" type="curve"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.truetype.overlap</key>
+      <true/>
+    </dict>
+  </lib>
+</glyph>

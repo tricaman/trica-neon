@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ringcomb.case" format="2">
+  <anchor x="-367" y="0" name="_top"/>
+  <anchor x="-367" y="224" name="top"/>
+  <outline>
+    <contour>
+      <point x="-455" y="102" type="line"/>
+      <point x="-455" y="73"/>
+      <point x="-431" y="49"/>
+      <point x="-402" y="49" type="curve"/>
+      <point x="-332" y="49" type="line"/>
+      <point x="-304" y="49"/>
+      <point x="-280" y="73"/>
+      <point x="-280" y="102" type="curve"/>
+      <point x="-280" y="172" type="line"/>
+      <point x="-280" y="201"/>
+      <point x="-304" y="224"/>
+      <point x="-332" y="224" type="curve"/>
+      <point x="-402" y="224" type="line"/>
+      <point x="-431" y="224"/>
+      <point x="-455" y="201"/>
+      <point x="-455" y="172" type="curve"/>
+    </contour>
+    <contour>
+      <point x="-420" y="102" type="curve"/>
+      <point x="-420" y="172" type="line"/>
+      <point x="-420" y="182"/>
+      <point x="-412" y="189"/>
+      <point x="-402" y="189" type="curve"/>
+      <point x="-332" y="189" type="line"/>
+      <point x="-323" y="189"/>
+      <point x="-315" y="182"/>
+      <point x="-315" y="172" type="curve"/>
+      <point x="-315" y="102" type="line"/>
+      <point x="-315" y="92"/>
+      <point x="-323" y="84"/>
+      <point x="-332" y="84" type="curve"/>
+      <point x="-402" y="84" type="line"/>
+      <point x="-412" y="84"/>
+      <point x="-420" y="92"/>
+    </contour>
+  </outline>
+</glyph>

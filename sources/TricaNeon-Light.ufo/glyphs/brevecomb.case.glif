@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="brevecomb.case" format="2">
+  <anchor x="-367" y="0" name="_top"/>
+  <anchor x="-367" y="154" name="top"/>
+  <outline>
+    <contour>
+      <point x="-466" y="154" type="line"/>
+      <point x="-519" y="154" type="line"/>
+      <point x="-519" y="124" type="line"/>
+      <point x="-519" y="85"/>
+      <point x="-487" y="53"/>
+      <point x="-447" y="53" type="curve"/>
+      <point x="-287" y="53" type="line"/>
+      <point x="-248" y="53"/>
+      <point x="-216" y="85"/>
+      <point x="-216" y="124" type="curve"/>
+      <point x="-216" y="154" type="line"/>
+      <point x="-269" y="154" type="line"/>
+      <point x="-269" y="124" type="line"/>
+      <point x="-269" y="114"/>
+      <point x="-277" y="106"/>
+      <point x="-287" y="106" type="curve"/>
+      <point x="-447" y="106" type="line"/>
+      <point x="-458" y="106"/>
+      <point x="-466" y="114"/>
+      <point x="-466" y="124" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

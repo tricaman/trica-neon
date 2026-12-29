@@ -4,6 +4,6 @@
   <unicode hex="00CF"/>
   <outline>
     <component base="I"/>
-    <component base="uni0308" xOffset="473" yOffset="700"/>
+    <component base="dieresiscomb.case" xOffset="473" yOffset="700"/>
   </outline>
 </glyph>

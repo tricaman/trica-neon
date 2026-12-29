@@ -12,10 +12,15 @@ languagesystem latn MOL;
 @figures_sups = [uni2070 uni00B9 uni00B2 uni00B3 uni2074 uni2075 uni2076 uni2077 uni2078 uni2079];
 @figures_tf = [zero.tf one.tf two.tf three.tf four.tf five.tf six.tf seven.tf eight.tf nine.tf];
 @marks_top = [gravecomb acutecomb uni0302 tildecomb uni0304 uni0306 uni0307 uni0308 uni030A uni030B uni030C uni0312];
+@marks_lower = [gravecomb acutecomb uni0302 tildecomb uni0304 uni0306 uni0307 uni0308 uni030A uni030B uni030C tildecomb.narrow brevecomb.narrow];
+@marks_case = [gravecomb.case acutecomb.case circumflexcomb.case tildecomb.case macroncomb.case brevecomb.case dotaccentcomb.case dieresiscomb.case ringcomb.case hungarumlautcomb.case caroncomb.case tildecomb.narrow.case brevecomb.narrow.case];
+@marks_above = [@marks_top @marks_lower @marks_case];
+@capitals = [A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Oslash Agrave Aacute Acircumflex Atilde Adieresis Aring Ccedilla Egrave Eacute Ecircumflex Edieresis Igrave Iacute Icircumflex Idieresis Ntilde Ograve Oacute Ocircumflex Otilde Odieresis Ugrave Uacute Ucircumflex Udieresis Yacute Amacron Abreve Aogonek Cacute Ccircumflex Cdotaccent Ccaron Dcaron Emacron Ebreve Edotaccent Eogonek Ecaron Gcircumflex Gbreve Gdotaccent uni0122 Hcircumflex Itilde Imacron Ibreve Iogonek Idotaccent Jcircumflex uni0136 Lacute uni013B Lcaron Nacute uni0145 Ncaron Omacron Obreve Ohungarumlaut Racute uni0156 Rcaron Sacute Scircumflex Scedilla Scaron uni0162 Tcaron Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek Wcircumflex Ycircumflex Ydieresis Zacute Zdotaccent Zcaron uni0218 uni021A Wgrave Wacute Wdieresis Ygrave Eth Hbar Lslash Eng Tbar AE OE Thorn uni1E9E];
 
 # i, j and į lose their dot under a mark above, also with marks below in between (the
 # filtering set skips every mark that is not above); I, Į and the dotless i take the narrow
-# tilde and breve; d l t L take the vertical caron
+# tilde and breve; d l t L take the vertical caron; the marks above a capital, one or more,
+# take their flatter form
 lookup soft_dotted {
     lookupflag UseMarkFilteringSet @marks_top;
     sub [i j iogonek]' @marks_top by [dotlessi uni0237 iogonek.dotless];
@@ -27,10 +32,15 @@ lookup narrow_marks {
 lookup vertical_caron {
     sub [d l t L] uni030C' by caroncomb.alt;
 } vertical_caron;
+lookup capital_marks {
+    lookupflag UseMarkFilteringSet @marks_above;
+    sub [@capitals @marks_case] @marks_lower' by @marks_case;
+} capital_marks;
 feature ccmp {
     lookup soft_dotted;
     lookup narrow_marks;
     lookup vertical_caron;
+    lookup capital_marks;
 } ccmp;
 
 # Romanian and Moldovan: S and T take a comma below, not a cedilla

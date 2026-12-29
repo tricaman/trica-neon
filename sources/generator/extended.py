@@ -60,34 +60,43 @@ def install(bf, d, dot):
         return x_right(name, ytop - 175, ytop) + 70 - left
 
     # ------------------------------------------------------------------ marks
-    def m_grave(cx, y): return ln((cx - 70, y + 215), (cx + 70, y + 80), cap=BUTT)
-    def m_acute(cx, y): return ln((cx - 70, y + 80), (cx + 70, y + 215), cap=BUTT)
-    def m_chevron(cx, y, down):              # caron (point down) or circumflex: a small v cut flat at both ends, as the letter V
-        y0, y1, a = y + 75, y + 210, 110          # bottom and top of the mark, half width of the centreline at the top
+    # On the capitals (caps) the marks above are flatter and nearer to the letter, so that accented capitals
+    # take less height in headlines.
+    def up(o, foot, caps, least=0):          # height o over the letter, for a mark whose foot is at `foot`: on the
+        if not caps:                         # capitals 3/4 of the rise from the foot, but not under `least` (heavy
+            return o                         # strokes would close up), and a third of the acute's gap lower
+        return foot - 0.35 * (80 - 0.4 * S) + max((o - foot) * 0.75, min(o - foot, least))
+    def m_grave(cx, y, caps=False): return ln((cx - 70, y + up(215, 80, caps)), (cx + 70, y + up(80, 80, caps)), cap=BUTT)
+    def m_acute(cx, y, caps=False): return ln((cx - 70, y + up(80, 80, caps)), (cx + 70, y + up(215, 80, caps)), cap=BUTT)
+    def m_chevron(cx, y, down, caps):        # caron (point down) or circumflex: a small v cut flat at both ends, as the letter V
+        y0, y1 = y + up(75, 75, caps), y + up(210, 75, caps, S * 1.3)   # bottom and top of the mark
+        a = 110                                   # half width of the centreline at the top
         yv = y0 + h - S * 0.6                     # the point runs past the bottom too, so it is cut flat
-        ye = y1 + 60
+        ye = y1 + 60 * (y1 - y0) / 135
         k = (ye - yv) / (y1 - yv)
         o = bf.clip(stroke(rounded([(cx - a * k, ye), (cx, yv), (cx + a * k, ye)])), cx - 2 * a, y0, cx + 2 * a, y1)
         return o if down else o.transform(1, 0, 0, -1, 0, y0 + y1)
-    def m_circ(cx, y): return m_chevron(cx, y, False)
-    def m_caron(cx, y): return m_chevron(cx, y, True)
-    def m_tilde(cx, y, a=150):                # a: half the width
-        y0, y1, rr = y + 105, y + 185, a * 0.3
+    def m_circ(cx, y, caps=False): return m_chevron(cx, y, False, caps)
+    def m_caron(cx, y, caps=False): return m_chevron(cx, y, True, caps)
+    def m_tilde(cx, y, caps=False, a=150):    # a: half the width
+        y0, y1, rr = y + up(105, 105, caps), y + up(185, 105, caps, S * 0.75), a * 0.3
         return ln((cx - a, y0), (cx - a, y1), (cx, y1), (cx, y0), (cx + a, y0), (cx + a, y1),
                   radii=[0, rr, rr, rr, rr, 0], cap=BUTT)
-    def m_macron(cx, y): return ln((cx - 100, y + 140), (cx + 100, y + 140), cap=BUTT)
-    def m_breve(cx, y, a=125):                # a: half the width
-        return ln((cx - a, y + 200), (cx - a, y + 100), (cx + a, y + 100), (cx + a, y + 200), radii=[0, 45, 45, 0], cap=BUTT)
-    def m_dot(cx, y): return circle(cx, y + 140, d / 2)
-    def m_dier(cx, y):
+    def m_macron(cx, y, caps=False): return ln((cx - 100, y + up(140, 80, caps)), (cx + 100, y + up(140, 80, caps)), cap=BUTT)
+    def m_breve(cx, y, caps=False, a=125):    # a: half the width
+        y0, y1 = y + up(100, 100, caps), y + up(200, 100, caps, S * 0.9)
+        return ln((cx - a, y1), (cx - a, y0), (cx + a, y0), (cx + a, y1), radii=[0, 45, 45, 0], cap=BUTT)
+    def m_dot(cx, y, caps=False): return circle(cx, y + up(140, 80, caps), d / 2)
+    def m_dier(cx, y, caps=False):
         sp = max(90, (d + S * 0.4) / 2)          # the two dots never touch
-        return union(circle(cx - sp, y + 140, d / 2), circle(cx + sp, y + 140, d / 2))
-    def m_ring(cx, y):
-        a = 70
-        return ln((cx - a, y + 230), (cx + a, y + 230), (cx + a, y + 90), (cx - a, y + 90), radii=[35] * 4, closed=True)
-    def m_dblacute(cx, y):                   # the two acutes a clear gap apart, measured across their strokes
-        off = (S + max(S * 0.6, 40)) * math.hypot(140, 135) / 135 / 2
-        return union(m_acute(cx - off, y), m_acute(cx + off, y))
+        return union(m_dot(cx - sp, y, caps), m_dot(cx + sp, y, caps))
+    def m_ring(cx, y, caps=False):               # only lower on the capitals: a flatter ring would close up
+        a, y0, y1 = 70, y + up(90, 90, caps), y + up(230, 90, caps, 140)
+        return ln((cx - a, y1), (cx + a, y1), (cx + a, y0), (cx - a, y0), radii=[35] * 4, closed=True)
+    def m_dblacute(cx, y, caps=False):       # the two acutes a clear gap apart, measured across their strokes
+        rise = up(215, 80, caps) - up(80, 80, caps)
+        off = (S + max(S * 0.6, 40)) * math.hypot(140, rise) / rise / 2
+        return union(m_acute(cx - off, y, caps), m_acute(cx + off, y, caps))
     def m_cedilla(cx, y):                    # a short neck turning softly into a bowl open to the left, down to the descender
         y1 = -30; a = (y1 - DB) / 2; s = 30
         return ln((cx, BT), (cx, y1), (cx + s + a, y1), (cx + s + a, DB), (cx - 45, DB), radii=[0, s, a, a, 0], cap=BUTT)
@@ -120,6 +129,12 @@ def install(bf, d, dot):
     # previous lowercase letter (where renderers without mark positioning leave them).
     # Accented letters use them as components; their anchors drive the mark features.
     mx = -(w + 2 * bf.SB) / 2 - bf.SB          # centre of the marks, before the sidebearing shift
+    def mark(name, outline, attach):
+        ys = [p[1] for _, segs in outline.contours for g in segs for p in g[1:]]
+        G[name] = (-2 * bf.SB, outline)                                       # zero advance
+        bf.MARKS.add(name)
+        bf.ANCHORS[name] = ([("_top", mx, 0), ("top", mx, max(ys))] if attach == "top" else
+                            [("_bottom", mx, 0), ("bottom", mx, min(ys))] if attach == "bottom" else [("_ogonek", mx, 0)])
     ABOVE, BELOW = {}, {}
     for name, cp, fn, attach in [
             ("gravecomb", 0x300, m_grave, "top"), ("acutecomb", 0x301, m_acute, "top"),
@@ -130,21 +145,17 @@ def install(bf, d, dot):
             ("caroncomb", 0x30C, m_caron, "top"), ("commaturnedabovecomb", 0x312, m_commaturned, "top"),
             ("commaaccentcomb", 0x326, m_commabelow, "bottom"),
             ("cedillacomb", 0x327, m_cedilla, "bottom"), ("ogonekcomb", 0x328, m_ogonek, "ogonek")]:
-        outline = fn(mx, 0)
-        ys = [p[1] for _, segs in outline.contours for g in segs for p in g[1:]]
-        G[name] = (-2 * bf.SB, outline)                                       # zero advance
+        mark(name, fn(mx, 0), attach)
         reg(name, chr(cp))
-        bf.MARKS.add(name)
         (ABOVE if attach == "top" else BELOW)[cp] = name
-        bf.ANCHORS[name] = ([("_top", mx, 0), ("top", mx, max(ys))] if attach == "top" else
-                            [("_bottom", mx, 0), ("bottom", mx, min(ys))] if attach == "bottom" else [("_ogonek", mx, 0)])
+        if attach == "top" and cp != 0x312:                                   # ģ has no capital with a mark above
+            mark(name + ".case", fn(mx, 0, caps=True), attach)
     G["caroncomb.alt"] = (-2 * bf.SB, m_caronalt(mx, 0))
     bf.MARKS.add("caroncomb.alt")
     # a narrower tilde and breve for the narrow letters (Ĩ ĩ Ĭ ĭ), so that a run of them does not touch
-    for name, nt in [("tildecomb.narrow", m_tilde(mx, 0, 90)), ("brevecomb.narrow", m_breve(mx, 0, 90))]:
-        G[name] = (-2 * bf.SB, nt)
-        bf.MARKS.add(name)
-        bf.ANCHORS[name] = [("_top", mx, 0), ("top", mx, max(p[1] for _, segs in nt.contours for g in segs for p in g[1:]))]
+    for name, fn in [("tildecomb.narrow", m_tilde), ("brevecomb.narrow", m_breve)]:
+        mark(name, fn(mx, 0, a=90), "top")
+        mark(name + ".case", fn(mx, 0, caps=True, a=90), "top")
 
     # dotted circle: shapers show it under a combining mark that has no letter to sit on.
     # Twelve dots every 30 degrees (sqrt only, so the points are the same on every platform).
@@ -187,6 +198,7 @@ def install(bf, d, dot):
             return False
         bw = G[bname][0]                               # as wide as the base: wider marks stick out
         top = H if base.isupper() else (T + h if base in ASCENDERS else XH)
+        case = ".case" if base.isupper() else ""       # the capitals have their own marks above
         comps = [(bname, 0, 0)]                        # (glyph, x offset, y offset)
         for m in marks:
             if m == 0x30C and vertical_caron:
@@ -202,9 +214,9 @@ def install(bf, d, dot):
                 if need > bw:
                     comps[0] = (bname, (need - bw) / 2, 0)
                     bw = need
-                comps.append(({0x303: "tildecomb.narrow", 0x306: "brevecomb.narrow"}[m], bw / 2 - mx, top))
+                comps.append(({0x303: "tildecomb.narrow", 0x306: "brevecomb.narrow"}[m] + case, bw / 2 - mx, top))
             elif m in ABOVE:
-                comps.append((ABOVE[m], top_x(bname, bw) - mx, top))
+                comps.append((ABOVE[m] + case, top_x(bname, bw) - mx, top))
             elif m in BELOW:
                 cx = ogonek_x(bname, bw) if m == 0x328 else stem_x(bname) if m == 0x326 and bname in "rlt" else bw / 2
                 comps.append((BELOW[m], cx - mx, 0))

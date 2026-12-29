@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dieresiscomb.case" format="2">
+  <anchor x="-367" y="0" name="_top"/>
+  <anchor x="-367" y="130" name="top"/>
+  <outline>
+    <contour>
+      <point x="-429" y="102" type="curve"/>
+      <point x="-429" y="117"/>
+      <point x="-442" y="130"/>
+      <point x="-457" y="130" type="curve"/>
+      <point x="-473" y="130"/>
+      <point x="-485" y="117"/>
+      <point x="-485" y="102" type="curve"/>
+      <point x="-485" y="86"/>
+      <point x="-473" y="74"/>
+      <point x="-457" y="74" type="curve"/>
+      <point x="-442" y="74"/>
+      <point x="-429" y="86"/>
+    </contour>
+    <contour>
+      <point x="-249" y="102" type="curve"/>
+      <point x="-249" y="117"/>
+      <point x="-262" y="130"/>
+      <point x="-277" y="130" type="curve"/>
+      <point x="-293" y="130"/>
+      <point x="-305" y="117"/>
+      <point x="-305" y="102" type="curve"/>
+      <point x="-305" y="86"/>
+      <point x="-293" y="74"/>
+      <point x="-277" y="74" type="curve"/>
+      <point x="-262" y="74"/>
+      <point x="-249" y="86"/>
+    </contour>
+  </outline>
+</glyph>

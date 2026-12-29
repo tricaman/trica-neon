@@ -7,7 +7,7 @@ usage: python sources/generator/make_sources.py [--check] [output folder]
   The output folder defaults to sources/. With --check the sources are built in a
   temporary folder and compared with the output folder; any difference is an error.
 """
-import filecmp, os, sys, tempfile
+import filecmp, os, sys, tempfile, unicodedata
 import pathops
 import ufoLib2
 from ufoLib2.objects import Anchor
@@ -99,12 +99,13 @@ def draw(glyph, contours):
 FIGURES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 TOP_MARKS = ["gravecomb", "acutecomb", "circumflexcomb", "tildecomb", "macroncomb", "brevecomb",
              "dotaccentcomb", "dieresiscomb", "ringcomb", "hungarumlautcomb", "caroncomb", "commaturnedabovecomb"]
+CASE_MARKS = [m for m in TOP_MARKS if m != "commaturnedabovecomb"] + ["tildecomb.narrow", "brevecomb.narrow"]   # with a .case form
 BRACKETS = ["parenleft", "parenright", "bracketleft", "bracketright", "braceleft", "braceright"]
 
 
-def feature_code(names):
-    """features.fea, the same for every master. kern, mark and mkmk are not here: ufo2ft
-    writes them from the kerning and the anchors."""
+def feature_code(names, capitals):
+    """features.fea, the same for every master; capitals: the glyphs whose marks above take the .case
+    form. kern, mark and mkmk are not here: ufo2ft writes them from the kerning and the anchors."""
     def cls(glyphs):
         return "[" + " ".join(names[g] for g in glyphs) + "]"
     return "\n".join([
@@ -122,10 +123,15 @@ def feature_code(names):
         f"@figures_sups = {cls([f + 'superior' for f in FIGURES])};",
         f"@figures_tf = {cls([f + '.tf' for f in FIGURES])};",
         f"@marks_top = {cls(TOP_MARKS)};",
+        f"@marks_lower = {cls(CASE_MARKS)};",
+        f"@marks_case = {cls([m + '.case' for m in CASE_MARKS])};",
+        "@marks_above = [@marks_top @marks_lower @marks_case];",
+        f"@capitals = {cls(capitals)};",
         "",
         "# i, j and į lose their dot under a mark above, also with marks below in between (the",
         "# filtering set skips every mark that is not above); I, Į and the dotless i take the narrow",
-        "# tilde and breve; d l t L take the vertical caron",
+        "# tilde and breve; d l t L take the vertical caron; the marks above a capital, one or more,",
+        "# take their flatter form",
         "lookup soft_dotted {",
         "    lookupflag UseMarkFilteringSet @marks_top;",
         f"    sub {cls(['i', 'j', 'uni012F'])}' @marks_top by {cls(['dotlessi', 'dotlessj', 'iogonek.dotless'])};",
@@ -137,10 +143,15 @@ def feature_code(names):
         "lookup vertical_caron {",
         f"    sub {cls(['d', 'l', 't', 'L'])} {names['caroncomb']}' by {names['caroncomb.alt']};",
         "} vertical_caron;",
+        "lookup capital_marks {",
+        "    lookupflag UseMarkFilteringSet @marks_above;",
+        "    sub [@capitals @marks_case] @marks_lower' by @marks_case;",
+        "} capital_marks;",
         "feature ccmp {",
         "    lookup soft_dotted;",
         "    lookup narrow_marks;",
         "    lookup vertical_caron;",
+        "    lookup capital_marks;",
         "} ccmp;",
         "",
         "# Romanian and Moldovan: S and T take a comma below, not a cedilla",
@@ -268,7 +279,10 @@ def write_sources(out):
                    if any(c[0] == "caroncomb.alt" for c in cs)}
     kern_values = {s: kerning.values(flat[s], {n: data[s][n][0] for n in order}, 2 * bf.SB, stroke_width(w), kern_letters,
                                      kern_marks, kern_sticking, kern_carons, bf.SB, kern_groups) for s, w in WEIGHTS}
-    fea = feature_code(names)
+    # the capitals that take marks: the letters with anchors and the accented ones (for a second mark)
+    capitals = [n for n in order if any(unicodedata.category(chr(cp)) == "Lu" for cp in unicodes.get(n, []))
+                and (n in first["anchors"] or n in first["components"])]
+    fea = feature_code(names, capitals)
     ys = [p[1] for s in flat for cs in flat[s].values() for _, segs in cs for g in segs for p in g[1:]]
     win = (max(ys), max(0, -min(ys)))
     os.makedirs(out, exist_ok=True)

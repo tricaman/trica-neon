@@ -125,23 +125,36 @@
       <string>Oslash</string>
       <string>oslash</string>
       <string>gravecomb</string>
+      <string>gravecomb.case</string>
       <string>acutecomb</string>
+      <string>acutecomb.case</string>
       <string>uni0302</string>
+      <string>circumflexcomb.case</string>
       <string>tildecomb</string>
+      <string>tildecomb.case</string>
       <string>uni0304</string>
+      <string>macroncomb.case</string>
       <string>uni0306</string>
+      <string>brevecomb.case</string>
       <string>uni0307</string>
+      <string>dotaccentcomb.case</string>
       <string>uni0308</string>
+      <string>dieresiscomb.case</string>
       <string>uni030A</string>
+      <string>ringcomb.case</string>
       <string>uni030B</string>
+      <string>hungarumlautcomb.case</string>
       <string>uni030C</string>
+      <string>caroncomb.case</string>
       <string>uni0312</string>
       <string>uni0326</string>
       <string>uni0327</string>
       <string>uni0328</string>
       <string>caroncomb.alt</string>
       <string>tildecomb.narrow</string>
+      <string>tildecomb.narrow.case</string>
       <string>brevecomb.narrow</string>
+      <string>brevecomb.narrow.case</string>
       <string>uni25CC</string>
       <string>uni0237</string>
       <string>Agrave</string>
@@ -711,6 +724,8 @@
       <string>base</string>
       <key>acutecomb</key>
       <string>mark</string>
+      <key>acutecomb.case</key>
+      <string>mark</string>
       <key>adieresis</key>
       <string>base</string>
       <key>ae</key>
@@ -771,7 +786,11 @@
       <string>base</string>
       <key>breve</key>
       <string>base</string>
+      <key>brevecomb.case</key>
+      <string>mark</string>
       <key>brevecomb.narrow</key>
+      <string>mark</string>
+      <key>brevecomb.narrow.case</key>
       <string>mark</string>
       <key>brokenbar</key>
       <string>base</string>
@@ -784,6 +803,8 @@
       <key>caron</key>
       <string>base</string>
       <key>caroncomb.alt</key>
+      <string>mark</string>
+      <key>caroncomb.case</key>
       <string>mark</string>
       <key>ccaron</key>
       <string>base</string>
@@ -799,6 +820,8 @@
       <string>base</string>
       <key>circumflex</key>
       <string>base</string>
+      <key>circumflexcomb.case</key>
+      <string>mark</string>
       <key>colon</key>
       <string>base</string>
       <key>comma</key>
@@ -821,12 +844,16 @@
       <string>base</string>
       <key>dieresis</key>
       <string>base</string>
+      <key>dieresiscomb.case</key>
+      <string>mark</string>
       <key>divide</key>
       <string>base</string>
       <key>dollar</key>
       <string>base</string>
       <key>dotaccent</key>
       <string>base</string>
+      <key>dotaccentcomb.case</key>
+      <string>mark</string>
       <key>dotlessi</key>
       <string>base</string>
       <key>e</key>
@@ -909,6 +936,8 @@
       <string>base</string>
       <key>gravecomb</key>
       <string>mark</string>
+      <key>gravecomb.case</key>
+      <string>mark</string>
       <key>greater</key>
       <string>base</string>
       <key>greaterequal</key>
@@ -929,6 +958,8 @@
       <string>base</string>
       <key>hungarumlaut</key>
       <string>base</string>
+      <key>hungarumlautcomb.case</key>
+      <string>mark</string>
       <key>hyphen</key>
       <string>base</string>
       <key>i</key>
@@ -989,6 +1020,8 @@
       <string>base</string>
       <key>macron</key>
       <string>base</string>
+      <key>macroncomb.case</key>
+      <string>mark</string>
       <key>minus</key>
       <string>base</string>
       <key>minute</key>
@@ -1123,6 +1156,8 @@
       <string>base</string>
       <key>ring</key>
       <string>base</string>
+      <key>ringcomb.case</key>
+      <string>mark</string>
       <key>s</key>
       <string>base</string>
       <key>sacute</key>
@@ -1185,7 +1220,11 @@
       <string>base</string>
       <key>tildecomb</key>
       <string>mark</string>
+      <key>tildecomb.case</key>
+      <string>mark</string>
       <key>tildecomb.narrow</key>
+      <string>mark</string>
+      <key>tildecomb.narrow.case</key>
       <string>mark</string>
       <key>trademark</key>
       <string>base</string>
