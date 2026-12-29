@@ -276,13 +276,18 @@ def build_symbols(d, dot):
     ew = W
     put("Euro", ew, ln((ew - h, T), (h + 80, T), (h + 80, BT), (ew - h, BT), radii=[0, r, r, 0]),
         ln((h, MI + 90), (ew * 0.7, MI + 90)), ln((h, MI - 90), (ew * 0.7, MI - 90)))
-    # & : the top pill of the 8; below it a bowl whose right side rises into a short tail, crossed by
-    # a straight leg that runs from the pill to the bottom right, trimmed flush with the baseline as in V
+    # & : the top pill of the 8; below it a bowl whose right side ends in a straight leg that
+    # runs from the pill to the bottom right, trimmed flush with the baseline as in V
     bw = H * 0.8; Rb = bw - h; e = r * 0.6
-    put("ampersand", bw + e,
+    yq = BT + r * 1.1                                       # where the bowl meets the leg, just above its corner
+    lx0, lx1 = Rb - r, bw + e * 0.75                        # top and foot of the leg
+    lk = (lx1 - lx0) / (MI + S - BT + S * 0.6)              # its slant
+    ld = bw - (lx0 + (MI + S - yq) * lk + h * math.hypot(1, lk))     # the shift that puts its right edge there
+    ye = yq - h * (math.hypot(1, lk) - 1) / lk              # the end of the bowl, well inside the leg: no points on its edge
+    put("ampersand", bw + e + max(ld, 0),
         stroke(rounded([(h, MI), (Rb, MI), (Rb, T), (h, T)], [r, r, r, r], True)),      # top pill
-        ln((h + r, MI), (h, MI), (h, BT), (Rb, BT), (Rb, MI * 0.62), radii=[0, r, r, r, 0]),   # bowl and tail
-        clip(ln((Rb - r, MI + S), (bw + e * 0.75, BT - S * 0.6)), -H, 0, 2 * H, MI))           # leg
+        ln((h + r, MI), (h, MI), (h, BT), (Rb, BT), (Rb, ye), radii=[0, r, r, r, 0], cap=BUTT),       # bowl
+        clip(ln((lx0 + ld, MI + S), (lx1 + ld, BT - S * 0.6)), -H, 0, 2 * H, MI + h * 0.4))    # leg, up into the pill
     # @ : the O with a smaller rounded square inside, open at the right
     i0, i1 = W * 0.3, W * 0.7
     put("at", W, ln((W - h, BT + r), (W - h, T), (h, T), (h, BT), (W - h, BT), radii=[0, r, r, r, 0]),

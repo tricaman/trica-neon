@@ -27,10 +27,10 @@
       <point x="516" y="504" type="curve"/>
     </contour>
     <contour>
-      <point x="88" y="635" type="line"/>
-      <point x="88" y="530" type="line"/>
-      <point x="433" y="530" type="line"/>
-      <point x="433" y="635" type="line"/>
+      <point x="88" y="618" type="line"/>
+      <point x="88" y="548" type="line"/>
+      <point x="433" y="548" type="line"/>
+      <point x="433" y="618" type="line"/>
     </contour>
   </outline>
   <lib>

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="ampersand" format="2">
-  <advance width="724"/>
+  <advance width="774"/>
   <unicode hex="0026"/>
   <outline>
     <contour>
@@ -36,8 +36,7 @@
       <point x="74" y="431"/>
     </contour>
     <contour>
-      <point x="244" y="341" type="line"/>
-      <point x="244" y="359" type="line"/>
+      <point x="235" y="341" type="curve"/>
       <point x="235" y="359" type="line"/>
       <point x="136" y="359"/>
       <point x="56" y="278"/>
@@ -49,8 +48,8 @@
       <point x="536" y="0"/>
       <point x="616" y="80"/>
       <point x="616" y="179" type="curve"/>
-      <point x="616" y="226" type="line"/>
-      <point x="599" y="226" type="line"/>
+      <point x="616" y="194" type="line"/>
+      <point x="599" y="194" type="line"/>
       <point x="599" y="179" type="line"/>
       <point x="599" y="90"/>
       <point x="526" y="18"/>
@@ -61,13 +60,12 @@
       <point x="74" y="179" type="curve"/>
       <point x="74" y="269"/>
       <point x="146" y="341"/>
-      <point x="235" y="341" type="curve"/>
     </contour>
     <contour>
-      <point x="460" y="350" type="line"/>
-      <point x="438" y="350" type="line"/>
-      <point x="681" y="0" type="line"/>
-      <point x="702" y="0" type="line"/>
+      <point x="507" y="354" type="line"/>
+      <point x="486" y="354" type="line"/>
+      <point x="731" y="0" type="line"/>
+      <point x="752" y="0" type="line"/>
     </contour>
   </outline>
   <lib>

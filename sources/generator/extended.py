@@ -254,13 +254,15 @@ def install(bf, d, dot):
     Dw, Dp = G["D"]
     put1("Eth", Dw + 80, shift(Dp, 80), ln((h, MI), (80 + h + 160, MI)), ch="ÐĐ")
     dw, dp = G["d"]
+    # đ and ħ: a bar never thicker than in Regular, so that it stays clear of the bowl and of the arch
     yb = XH + (T - XH) * 0.55
-    put1("dcroat", dw + 60, dp, ln((dw - h - 170, yb), (dw - h + 60, yb)), ch="đ")
+    bar = lambda x0, x1: bf.stroke(rounded([(x0 - h, yb), (x1 + h, yb)]), BUTT, min(S, 70))
+    put1("dcroat", dw + 60, dp, bar(dw - h - 170, dw - h + 60), ch="đ")
     Hw, Hp = G["H"]
     yh = MI + (T - MI) * 0.55
     put1("Hbar", Hw + 120, shift(Hp, 60), ln((h, yh), (Hw + 120 - h, yh)), ch="Ħ")
     hw, hp = G["h"]
-    put1("hbar", hw + 70, shift(hp, 70), ln((h, yb), (70 + h + 170, yb)), ch="ħ")
+    put1("hbar", hw + 70, shift(hp, 70), bar(h, 70 + h + 170), ch="ħ")
     Iw, Ip = G["I"]; Jw, Jp = G["J"]
     put1("IJ", Iw + Jw + H / 8, Ip, shift(Jp, Iw + H / 8), ch="Ĳ")
     iw, ip = G["i"]; jw2, jp = G["j"]
@@ -297,24 +299,28 @@ def install(bf, d, dot):
     put1("OE", W2, ln((Wa, T), (L, T), (L, BT), (Wa, BT), radii=[0, r, r, 0]), ln((Wa, T), (Wa, BT)),
          ln((Wa, T), (W2 - h, T)), ln((Wa, MI), (W2 - h - 40, MI)), ln((Wa, BT), (W2 - h, BT)), ch="Œ")
     aw, ap = G["a"]; ew, ep = G["e"]; ow, op_ = G["o"]
-    # æ: the a and the e as they are, the stem of the a and the left side of the e one stroke; the top and
-    # the bottom run straight over the joint, so only the counters keep the round corners of the e
-    jx = aw - h                                  # shared stem
-    put1("ae", aw + ew - S, ap, shift(ep, aw - S), ln((jx, XT), (jx + r, XT), cap=BUTT), ln((jx, BT), (jx + r, BT), cap=BUTT),
-         ch="æ")
+    # æ: the a as it is and the e, the stem of the a and the left side of the e one stroke; the top and the
+    # bottom run straight over the joint, so only the counters are round there. In the light weights that
+    # corner is tighter than in the e: with the full radius a hole opens between the curve and the joint
+    jx, je, rj = aw - h, aw - S + ew - h, min(r, 2 * S)     # shared stem, right end of the e, inner corner
+    put1("ae", aw + ew - S, ap,
+         ln((je, XM), (je, XT), (jx, XT), (jx, BT), (je, BT), radii=[0, r, rj, rj, 0]), ln((jx, XM), (je, XM)),
+         ln((jx, XT), (jx + rj, XT), cap=BUTT), ln((jx, BT), (jx + rj, BT), cap=BUTT), ch="æ")
     put1("oe", ow + ew - S, op_, shift(ep, ow - S), ch="œ")
     put1("Thorn", W, ln((L, BT), (L, T)), ln((L, H * 0.8), (R, H * 0.8), (R, H * 0.25), (L, H * 0.25), radii=[0, r, r, 0], closed=True), ch="Þ")
     put1("thorn", w, ln((h, DB), (h, T)), ln((h, XT), (lR, XT), (lR, BT), (h, BT), radii=[0, r, r, 0], closed=True), ch="þ")
     # ð: the bowl of the o whose right side runs on as a straight ascender leaning to the left (a sharp
-    # corner where they meet), trimmed flush with the cap height as in V, crossed by a short bar
+    # corner where they meet), trimmed flush with the cap height as in V, crossed by a short level bar,
+    # never thicker than in Regular and low enough for the ascender to show above it
     eslope = (lR - w * 0.5) / (H + S - XT)
     eshift = h * (1 + eslope - math.hypot(1, eslope))       # so the edge of the ascender meets the corner
     ex0, ex1 = lR + eshift, w * 0.5 + eshift                # foot (the top right corner) and top of the ascender
-    eyb = (XH + h + H) / 2
+    et = min(S, 70)
+    eyb = min((XH + h + H) / 2, H - 46 - et / 2)
     exb = ex0 + (ex1 - ex0) * (eyb - XT) / (H + S - XT)    # where the bar crosses the ascender
     put1("eth", w, ln((h, XT), (lR, XT), (lR, BT), (h, BT), radii=[r, 0, r, r], closed=True),
          bf.clip(ln((ex0 + 2 * S * eslope, XT - 2 * S), (ex1, H + S)), -H, XT - h, lR + h, H),
-         ln((exb - w * 0.22, eyb), (exb + w * 0.22, eyb)), ch="ð")
+         bf.stroke(rounded([(exb - w * 0.22 - h, eyb), (exb + w * 0.22 + h, eyb)]), BUTT, et), ch="ð")
     ym = (T + BT) * 0.55
     put1("germandbls", w, ln((h, BT), (h, T), (lR, T), (lR, ym), (w / 2, ym), radii=[0, r, r, r, 0]),
          ln((lR - r, ym), (lR, ym), (lR, BT), (w * 0.45, BT), radii=[0, r, r, 0]), ch="ß")
