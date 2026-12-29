@@ -25,48 +25,22 @@
     </dict>
     <key>dcaron</key>
     <dict>
-      <key>backslash</key>
-      <integer>15</integer>
-      <key>braceright</key>
-      <integer>20</integer>
-      <key>bracketright</key>
-      <integer>20</integer>
-      <key>ibreve</key>
-      <integer>15</integer>
       <key>icircumflex</key>
       <integer>15</integer>
       <key>idieresis</key>
-      <integer>30</integer>
+      <integer>20</integer>
       <key>imacron</key>
-      <integer>20</integer>
-      <key>itilde</key>
-      <integer>5</integer>
-      <key>parenright</key>
-      <integer>20</integer>
-      <key>public.kern2.T</key>
-      <integer>25</integer>
-      <key>public.kern2.Tbar</key>
-      <integer>25</integer>
-      <key>public.kern2.V</key>
-      <integer>15</integer>
-      <key>public.kern2.X</key>
-      <integer>15</integer>
-      <key>public.kern2.Z</key>
-      <integer>15</integer>
-      <key>public.kern2.one</key>
-      <integer>25</integer>
-      <key>public.kern2.seven</key>
-      <integer>25</integer>
-      <key>public.kern2.three</key>
-      <integer>20</integer>
-      <key>quotedblleft</key>
-      <integer>15</integer>
-      <key>quoteleft</key>
-      <integer>15</integer>
-      <key>summation</key>
       <integer>10</integer>
-      <key>trademark</key>
-      <integer>20</integer>
+      <key>public.kern2.T</key>
+      <integer>10</integer>
+      <key>public.kern2.Tbar</key>
+      <integer>10</integer>
+      <key>public.kern2.one</key>
+      <integer>10</integer>
+      <key>public.kern2.seven</key>
+      <integer>10</integer>
+      <key>public.kern2.three</key>
+      <integer>5</integer>
     </dict>
     <key>iogonek</key>
     <dict>
@@ -333,51 +307,31 @@
     <key>tcaron</key>
     <dict>
       <key>asterisk</key>
-      <integer>20</integer>
-      <key>currency</key>
-      <integer>5</integer>
-      <key>dagger</key>
       <integer>10</integer>
+      <key>dagger</key>
+      <integer>5</integer>
       <key>daggerdbl</key>
-      <integer>20</integer>
+      <integer>10</integer>
       <key>degree</key>
-      <integer>20</integer>
+      <integer>5</integer>
       <key>greaterequal</key>
       <integer>5</integer>
       <key>iacute</key>
-      <integer>15</integer>
+      <integer>5</integer>
       <key>ibreve</key>
-      <integer>20</integer>
+      <integer>5</integer>
       <key>icircumflex</key>
-      <integer>55</integer>
+      <integer>45</integer>
       <key>idieresis</key>
-      <integer>35</integer>
+      <integer>20</integer>
       <key>itilde</key>
-      <integer>25</integer>
+      <integer>10</integer>
       <key>jcircumflex</key>
-      <integer>15</integer>
-      <key>paragraph</key>
       <integer>5</integer>
       <key>percent</key>
-      <integer>20</integer>
+      <integer>5</integer>
       <key>perthousand</key>
-      <integer>20</integer>
-      <key>public.kern2.Y</key>
-      <integer>10</integer>
-      <key>public.kern2.four</key>
-      <integer>10</integer>
-      <key>quotedblleft</key>
       <integer>5</integer>
-      <key>quotedblright</key>
-      <integer>5</integer>
-      <key>quoteleft</key>
-      <integer>5</integer>
-      <key>quoteright</key>
-      <integer>5</integer>
-      <key>registered</key>
-      <integer>5</integer>
-      <key>yen</key>
-      <integer>10</integer>
     </dict>
   </dict>
 </plist>

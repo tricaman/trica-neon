@@ -201,7 +201,6 @@ def build_symbols(d, dot):
     put("quoteleft", d, ql(0))
     put("quotedblright", d * 2.5, qr(0), qr(d * 1.5))
     put("quotedblleft", d * 2.5, ql(0), ql(d * 1.5))
-    put("grave", 200, ln((40, H + 200), (160, H + 90), cap=BUTT))
 
     # brackets: same rule as the rest -- outer corners rounded for (), sharp for []
     yb, yt = -H * 0.12 + h, H * 1.0 - h
@@ -297,7 +296,7 @@ def build_symbols(d, dot):
     GLYPHS["questiondown"] = (qw, q)
 
     for n, c in {"semicolon": ";", "quotedbl": '"', "quoteleft": "\u2018", "quotedblleft": "\u201c", "quoteright": "\u2019", "quotedblright": "\u201d",
-                 "grave": "`", "parenleft": "(", "parenright": ")", "bracketleft": "[", "bracketright": "]",
+                 "parenleft": "(", "parenright": ")", "bracketleft": "[", "bracketright": "]",
                  "braceleft": "{", "braceright": "}", "bar": "|", "brokenbar": "\u00a6", "backslash": "\\", "underscore": "_",
                  "plus": "+", "minus": "\u2212", "equal": "=", "less": "<", "greater": ">", "multiply": "\u00d7",
                  "divide": "\u00f7", "asciicircum": "^", "asciitilde": "~", "asterisk": "*", "endash": "\u2013",

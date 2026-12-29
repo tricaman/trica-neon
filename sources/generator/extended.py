@@ -97,6 +97,8 @@ def install(bf, d, dot):
     def ogonek_x(name, bw):        # where the ogonek hangs: as the end of the right stem of A and a, under the stem of I and i
         return bw - h if name in ("A", "a") else bw / 2 if name in ("I", "i", "dotlessi") else bw * 0.78
     def top_x(name, bw):           # marks above: centred, but on L and l they start over the stem (the acute rises from it)
+        if name == "J":            # and on J they sit over the stem, the only part that reaches the cap height (as on ĵ)
+            return x_right("J", H * 0.8, H) - h
         return stem_x(name) + 60 if name in "Ll" else bw / 2
     # comma below and turned comma above (ģ): the comma of "," scaled down; the one below hangs from the middle
     # of its top end at the attachment point (under the stem of r l t T it leaves from the stem), the turned one
@@ -110,8 +112,9 @@ def install(bf, d, dot):
     ct = (tops[0][0] + tops[1][0]) / 2         # the middle of the top end of the comma
     def m_commabelow(cx, y): return G["comma"][1].transform(kc, 0, 0, kc, cx - kc * ct, -40 - kc * max(cys))
     def m_commaturned(cx, y): return G["comma"][1].transform(-kc, 0, 0, kc, cx + kc * cm, y + 90 - kc * min(cys))
-    def m_caronalt(cx, y):                   # caron of ď ľ ť Ľ: a straight stroke slanted as the apostrophe
-        return ln((cx + 175 / 2 * 0.5 / 1.45, y), (cx - 175 / 2 * 0.5 / 1.45, y - 175), cap=BUTT)
+    def m_caronalt(cx, y):                   # caron of ď ľ ť Ľ: a short straight stroke, about 10 degrees off upright,
+        L, k = 150, 0.176                    # so that it does not read as the apostrophe (19 degrees, longer)
+        return ln((cx + L / 2 * k, y), (cx - L / 2 * k, y - L), cap=BUTT)
 
     # Combining marks: zero-width glyphs drawn left of the origin, over the centre of the
     # previous lowercase letter (where renderers without mark positioning leave them).
@@ -407,6 +410,7 @@ def install(bf, d, dot):
          ln((L1, y2 + 40), (L1, y3), (R1, y3), (R1, y4), (L1, y4), radii=[0, rs, rs, rs, 0]), ch="§")
     # spacing accents: the combining mark, centred in a 300 wide glyph
     for nm, mark, ch in [("dieresis", "dieresiscomb", "¨"), ("macron", "macroncomb", "¯"), ("acute", "acutecomb", "´"),
+                         ("grave", "gravecomb", "`"),
                          ("cedilla", "cedillacomb", "¸"), ("breve", "brevecomb", "˘"), ("dotaccent", "dotaccentcomb", "˙"),
                          ("ring", "ringcomb", "˚"), ("ogonek", "ogonekcomb", "˛"), ("tilde", "tildecomb", "˜"),
                          ("hungarumlaut", "hungarumlautcomb", "˝"), ("caron", "caroncomb", "ˇ"),

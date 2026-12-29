@@ -56,7 +56,6 @@
       <string>quoteleft</string>
       <string>quotedblright</string>
       <string>quotedblleft</string>
-      <string>grave</string>
       <string>parenleft</string>
       <string>parenright</string>
       <string>bracketleft</string>
@@ -404,6 +403,7 @@
       <string>dieresis</string>
       <string>macron</string>
       <string>acute</string>
+      <string>grave</string>
       <string>cedilla</string>
       <string>breve</string>
       <string>dotaccent</string>
