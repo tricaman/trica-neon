@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="second" format="2">
-  <advance width="287"/>
+  <advance width="331"/>
   <unicode hex="2033"/>
   <outline>
     <contour>
@@ -10,16 +10,10 @@
       <point x="111" y="446" type="line"/>
     </contour>
     <contour>
-      <point x="261" y="646" type="line"/>
-      <point x="176" y="667" type="line"/>
-      <point x="126" y="467" type="line"/>
-      <point x="211" y="446" type="line"/>
+      <point x="305" y="646" type="line"/>
+      <point x="221" y="667" type="line"/>
+      <point x="171" y="467" type="line"/>
+      <point x="255" y="446" type="line"/>
     </contour>
   </outline>
-  <lib>
-    <dict>
-      <key>public.truetype.overlap</key>
-      <true/>
-    </dict>
-  </lib>
 </glyph>

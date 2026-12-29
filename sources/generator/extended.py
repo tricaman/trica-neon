@@ -415,7 +415,10 @@ def install(bf, d, dot):
          *[ln((cx + sx * a * 0.85, cy + sy * a * 0.85), (cx + sx * a * 1.6, cy + sy * a * 1.6), cap=BUTT)   # spokes from the ring
            for sx in (-1, 1) for sy in (-1, 1)], ch="¤")
     Yw, Yp = G["Y"]
-    put1("yen", Yw, Yp, ln((W * 0.25, MI * 0.62), (W * 0.75, MI * 0.62)), ln((W * 0.25, MI * 0.3), (W * 0.75, MI * 0.3)), ch="¥")
+    # ¥: under the arms of the Y there is no room for two full bars in the heavy weights: there they get a little
+    # thinner, and stay at least 40 units apart
+    yt = min(S, 82); y1 = MI * 0.62; y2 = min(MI * 0.3, y1 - yt - 40)
+    put1("yen", Yw, Yp, *[stroke(rounded([(W * 0.25 - h, y), (W * 0.75 + h, y)]), BUTT, yt) for y in (y1, y2)], ch="¥")
     sw_ = W * 0.6; rs = r * 0.55; L1, R1 = h, sw_ - h
     y1, y2, y3, y4 = T, H * 0.62, H * 0.38, BT
     put1("section", sw_, ln((R1, y1), (L1, y1), (L1, y2), (R1, y2), (R1, y3 - 40), radii=[0, rs, rs, rs, 0]),
@@ -474,7 +477,9 @@ def install(bf, d, dot):
     put1("perthousand", pcw + dx, pcp, ln((pcw - sq + dx, BT + sq), (pcw - h + dx, BT + sq), (pcw - h + dx, BT), (pcw - sq + dx, BT),
                                          radii=[r * 0.3] * 4, closed=True), ch="‰")
     put1("minute", 120, ln((90, T), (40, T - 200), cap=BUTT), ch="′")
-    put1("second", 220, ln((90, T), (40, T - 200), cap=BUTT), ln((190, T), (140, T - 200), cap=BUTT), ch="″")
+    # ″: two ′ a clear gap apart, measured across their strokes as in the double acute
+    po = max(100, (S + max(S * 0.6, 40)) * math.hypot(50, 200) / 200)
+    put1("second", 120 + po, *[ln((x + 90, T), (x + 40, T - 200), cap=BUTT) for x in (0, po)], ch="″")
     # ™: the T and the M of the font scaled by the same factor, their tops on the cap height, spaced as the letters
     tmT, tmM = small("T", 0.42, 0, 0, S * 0.85)[1], small("M", 0.42, 0, 0, S * 0.85)[1]
     (t0, t1), (m0, m1) = xb(tmT), xb(tmM)

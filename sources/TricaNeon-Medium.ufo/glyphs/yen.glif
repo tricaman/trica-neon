@@ -32,16 +32,16 @@
       <point x="439" y="0" type="line"/>
     </contour>
     <contour>
-      <point x="176" y="261" type="line"/>
-      <point x="176" y="173" type="line"/>
-      <point x="614" y="173" type="line"/>
-      <point x="614" y="261" type="line"/>
+      <point x="176" y="258" type="line"/>
+      <point x="176" y="176" type="line"/>
+      <point x="614" y="176" type="line"/>
+      <point x="614" y="258" type="line"/>
     </contour>
     <contour>
-      <point x="176" y="149" type="line"/>
-      <point x="176" y="61" type="line"/>
-      <point x="614" y="61" type="line"/>
-      <point x="614" y="149" type="line"/>
+      <point x="176" y="136" type="line"/>
+      <point x="176" y="54" type="line"/>
+      <point x="614" y="54" type="line"/>
+      <point x="614" y="136" type="line"/>
     </contour>
   </outline>
   <lib>
