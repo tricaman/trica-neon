@@ -192,7 +192,7 @@ def set_info(info, style, wght, win):
     if style != "Regular":
         info.openTypeNamePreferredFamilyName, info.openTypeNamePreferredSubfamilyName = FAMILY, style
     info.postscriptFontName, info.postscriptFullName = f"{PS_FAMILY}-{style}", f"{FAMILY} {style}"
-    info.versionMajor, info.versionMinor, info.year = 1, 0, 2026
+    info.versionMajor, info.versionMinor, info.year = 1, 1, 2026
     info.copyright = f"Copyright 2026 The {FAMILY} Project Authors ({REPO})"
     info.openTypeNameDesigner = info.openTypeNameManufacturer = "Marius Trica"
     info.openTypeNameDesignerURL = info.openTypeNameManufacturerURL = SITE

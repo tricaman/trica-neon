@@ -15,6 +15,11 @@ ChangeLog
 
 (This should list both major and minor changes, most recent first.)
 
+Version 1.001 (29 December 2026)
+- Accents: lower and flatter marks for the capitals, also when they are typed as combining marks; the vertical caron of ď, ľ, ť and Ľ no longer looks like an apostrophe; the accent of Ĵ sits over the stem; the spacing grave matches the acute.
+- Redrawn æ (no holes at the joint in the light weights), & (no stub above the leg), ð, đ and ħ (thinner bars in Medium and SemiBold), ¥ (clear space between the bars) and ″ (the two strokes no longer merge).
+- Kerning between L and the apostrophes and quotation marks.
+
 Version 1.000 (31 October 2026)
 - First version: six weights from Thin to SemiBold, as static fonts and as a variable font with a weight axis.
 - GF Latin Core character set, with combining marks positioned by anchors.
