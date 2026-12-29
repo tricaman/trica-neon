@@ -30,7 +30,7 @@ LISTS = {"quotes": ["quotesingle", "quotedbl", "quoteleft", "quotedblleft", "quo
          "period": ["period", "comma", "ellipsis"]}
 STICK_OUT = {"ogonekcomb", "caroncomb.alt"}     # marks that stick out on the right of their letter
 PAIRS = [("A", "V"), ("A", "W"), ("A", "Y"), ("A", "T"), ("A", "quotes"), ("quotes", "A"),
-         ("L", "T"), ("L", "V"), ("L", "Y"), ("P", "A"), ("P", "period"), ("F", "period"),
+         ("L", "T"), ("L", "V"), ("L", "Y"), ("L", "quotes"), ("P", "A"), ("P", "period"), ("F", "period"),
          ("r", "period"), ("y", "period"), ("v", "period")] + \
         [(left, right) for left in ("T", "V", "W", "Y") for right in ("A", "period")] + \
         [(left, right) for left in ("T", "V", "Y") for right in UNDER + ["hyphen"]] + [("W", r) for r in ("a", "e", "o")]

@@ -78,6 +78,8 @@
       <integer>-130</integer>
       <key>public.kern2.Y</key>
       <integer>-130</integer>
+      <key>public.kern2.quotes</key>
+      <integer>-130</integer>
     </dict>
     <key>public.kern1.P</key>
     <dict>

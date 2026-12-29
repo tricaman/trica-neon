@@ -335,6 +335,8 @@
       <integer>-130</integer>
       <key>public.kern2.Z</key>
       <integer>5</integer>
+      <key>public.kern2.quotes</key>
+      <integer>-130</integer>
     </dict>
     <key>public.kern1.Ldot</key>
     <dict>
